@@ -3,6 +3,7 @@ import { messageClaude } from './claude.js';
 import fs from 'fs/promises'
 import path from 'path';
 import { DATA, FRONTEND } from './paths.js';
+import { videos } from './tools/videos.js';
 
 const REVIEWS = path.join(DATA, 'reviews.jsonl');
 const MAX_HISTORY_TOKENS = 20000;
@@ -84,6 +85,10 @@ app.post('/review', async (req, res) => {
         console.error(error);
         res.status(500).json({ error: 'Não foi possível salvar.' });
     }
+});
+
+app.get('/videos', (req, res) => {
+    res.json(videos.map(v => v.id));
 });
 
 app.listen(8080, () => console.log('http://localhost:8080'))
