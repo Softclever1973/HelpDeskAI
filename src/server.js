@@ -1,5 +1,5 @@
 import express from 'express';
-import { messageClaude } from './claude.js';
+import { messageClaude, VERSION } from './claude.js';
 import fs from 'fs/promises'
 import path from 'path';
 import { DATA, FRONTEND } from './paths.js';
@@ -57,7 +57,7 @@ app.post('/askclaude', async (req, res) => {
 });
 
 app.post('/review', async (req, res) => {
-    const { tools, q, response, review, obs, usage, history, audience } = req.body ?? {};
+    const { tools, q, response, review, obs, usage, history, audience, version } = req.body ?? {};
 
     if (!q || !response) {
         return res.status(400).json({ error: 'Faltou a pergunta ou a resposta' });
@@ -76,6 +76,7 @@ app.post('/review', async (req, res) => {
         tools: tools ?? [],
         history: Array.isArray(history) ? history : [],
         audience: AUDIENCES.includes(audience) ? audience : null,
+        version: /^[0-9a-f]{12}$/.test(version ?? '') ? version : null,
     };
 
     try {
@@ -91,4 +92,4 @@ app.get('/videos', (req, res) => {
     res.json(videos.map(v => v.id));
 });
 
-app.listen(8080, () => console.log('http://localhost:8080'))
+app.listen(8080, () => console.log(`http://localhost:8080 - Ver. ${VERSION}`));

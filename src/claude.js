@@ -10,6 +10,7 @@ import { searchRejections, toolRejection } from './tools/reject.js';
 import { searchManuals, toolManuals } from './tools/manuals.js';
 import { searchVideos, toolVideos } from './tools/videos.js';
 import { toClientContext } from './context.js';
+import { buildVersion } from './version.js';
 
 
 dotenv.config({ path: ENV });
@@ -33,6 +34,8 @@ const TOOLS = {
 };
 
 const MAX_ROUNDS = 5;
+
+export const VERSION = buildVersion(process.env.CLAUDE_MODEL_NAME);
 
 const handlers = {
     consultar_parametros: searchParams,
@@ -96,6 +99,7 @@ export async function messageClaude(input, { audience = 'support', onText, onToo
                 usage: uses.length === 1 ? uses[0] : uses,
                 tools,
                 stopReason: message.stop_reason,
+                version: VERSION,
             };
 
         }
@@ -115,5 +119,5 @@ export async function messageClaude(input, { audience = 'support', onText, onToo
         });
         //console.log(results);
     }
-    return { response: 'Não consegui concluir a consulta.', usage: uses, tools, stopReason: 'max_rounds' };
+    return { response: 'Não consegui concluir a consulta.', usage: uses, tools, stopReason: 'max_rounds', version: VERSION };
 }

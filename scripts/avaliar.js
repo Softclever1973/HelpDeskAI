@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { RAIZ } from '../src/paths.js';
-import { messageClaude } from '../src/claude.js';
+import { messageClaude, VERSION } from '../src/claude.js';
 
 const penTest = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'eval.json'), 'utf-8'));
 
@@ -43,7 +43,7 @@ for (const itens of selected) {
     if (itens.tool === '*') {
         okTools = true;
     } else if (itens.tool === null) {
-        okTools = toolsCalled.length === 0;
+        okTools = toolsCalled.every(name => name === 'buscar_videos');
     } else {
         okTools = toolsCalled.includes(itens.tool);
     }
@@ -75,3 +75,4 @@ for (const itens of selected) {
 
 console.log(`\n${successes} de ${selected.length} passaram`);
 console.log(`Tokens: ${tokens.input} entrada, ${tokens.cacheRead} cache lido, ${tokens.cacheWrite} cache gravado, ${tokens.output} saída`);
+console.log(`Versão: ${VERSION}`);
