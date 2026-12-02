@@ -7,6 +7,7 @@ import { searchParams, toolParam } from './tools/params.js';
 import { searchPerms, toolPerm } from './tools/perms.js';
 import { searchCases, toolCases, contextWithoutCases } from './tools/cases.js';
 import { searchRejections, toolRejection } from './tools/reject.js';
+import { searchManuals, toolManuals } from './tools/manuals.js';
 import { searchVideos, toolVideos } from './tools/videos.js';
 import { toClientContext } from './context.js';
 
@@ -27,8 +28,8 @@ const INSTRUCTIONS = {
 };
 
 const TOOLS = {
-    client: [toolPerm, toolCases, toolRejection, toolVideos],
-    support: [toolParam, toolPerm, toolCases, toolRejection, toolVideos],
+    client: [toolPerm, toolCases, toolRejection, toolVideos, toolManuals],
+    support: [toolParam, toolPerm, toolCases, toolRejection, toolVideos, toolManuals],
 };
 
 const MAX_ROUNDS = 5;
@@ -39,6 +40,7 @@ const handlers = {
     buscar_casos: searchCases,
     consultar_rejeicao: searchRejections,
     buscar_videos: searchVideos,
+    buscar_manual: searchManuals,
 };
 
 function buildParam(messages, audience) {

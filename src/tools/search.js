@@ -19,7 +19,10 @@ const SYNONYMS = [
 
 const normalizer = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)
+const stem = w => {
+    const s = w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w;
+    return /^\d/.test(s) ? s : s.slice(0, 4);
+};
 
 export function tokenize(text) {
     return normalizer(text ?? '')
