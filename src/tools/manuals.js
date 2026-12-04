@@ -16,7 +16,7 @@ const INDEXES = {
 
 const FORMAT = {
     client: s => `## ${s.title}\n${s.clientText ?? s.text}`,     // clientText: no parameter numbers
-    support: s => `## ${s.title} (p. ${s.page})\n${s.text}`,
+    support: s => `## ${s.title}\n${s.text}`,
 };
 
 export function searchManuals({ search = '' }, audience = 'support') {
